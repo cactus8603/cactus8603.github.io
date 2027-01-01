@@ -68,7 +68,8 @@ class Darkroom {
     this.w = w; this.h = h; this.q = q; const tall = (this.tall = w < 700), m = this.make, per = (this.per = tall ? 5 : 10);
     const room = Math.min(w - (tall ? 24 : 72), 1240), props = (this.props = w >= 1000), gap = tall ? 9 : 15; this.pw = (room - gap * (per - 1)) / per; this.ph = this.pw * 0.75; this.x0 = (w - room) / 2 + this.pw / 2; this.dx = this.pw + gap;
     this.low = tall ? 34 + 2 * (this.ph + 55) - 16 : 56 + this.ph + 54;          // the line with its prints ends here
-    const bh = tall ? ((w - 24 - 16) / 2) * 0.75 : Math.min(h - this.low - 74, (room - (props ? 300 : 90)) / 2 * 0.75), bw = bh / 0.75, mid = tall ? 16 : clamp(w * 0.05, 40, 84), y = tall ? this.low + 32 : this.low + (h - this.low - bh - 62) / 2;
+    const mid = tall ? 16 : clamp(w * 0.05, 40, 84), side = tall ? (w - 40) / 2 : props ? (room - 300) / 2 : (w / 2 - mid / 2 - 28) / 1.24;   // beside the photos there is room for the grey card
+    const bh = Math.max(45, Math.min(side * 0.75, h - this.low - (tall ? 82 : 74))), bw = bh / 0.75, y = tall ? this.low + 32 : this.low + (h - this.low - bh - 62) / 2;
     this.no = { x: w / 2 - mid / 2 - bw, y, w: bw, h: bh }; this.yes = { x: w / 2 + mid / 2, y, w: bw, h: bh };
     this.small = { no: print(m, noCarrot, this.pw * q, this.ph * q, '#ffd9cf'), yes: print(m, withCarrot, this.pw * q, this.ph * q, '#ffd9cf') };
     this.others = [...Array(8)].map((_, i) => print(m, blank(i + 3), this.pw * q, this.ph * q, '#d98f86'));

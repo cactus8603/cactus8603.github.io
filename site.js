@@ -17,7 +17,7 @@ function resize() {
   const dpr = Math.max(0.8, Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.2e6 / (w * h))) * sharp);
   W = Math.round(w * dpr); H = Math.round(h * dpr);
   view.width = W; view.height = H;
-  street.size(W, H, Math.min(0.95, Math.max(0.42, (h * 0.5) / 570)) * dpr);
+  street.size(W, H, Math.min(0.95, Math.max(h < 450 ? 0.33 : 0.42, (h * 0.5) / 570)) * dpr);
   low.width = dots.width = Math.round(w / (w < 700 ? 2.2 : 3.1)); low.height = dots.height = Math.round((low.width * h) / w);
   probe.width = 160; probe.height = Math.round((160 * h) / w);
   sensor = new EventSensor(low.width, low.height); image = dg.createImageData(low.width, low.height);
