@@ -49,7 +49,7 @@ small{display:block;font-size:14px;line-height:1.45}
 .bar p{margin-right:auto;font-weight:700;font-size:19px;line-height:1.2}
 .bar p a{color:inherit;text-decoration:none}
 .bar p span{font-weight:400;margin-left:4px;white-space:nowrap}
-.bar button{background:#15111b;color:#fff;padding:10px 14px;gap:9px;white-space:nowrap}
+.bar button{background:var(--ink);color:var(--bg);padding:10px 14px;gap:9px;white-space:nowrap}
 #open::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
 @media (hover:hover){#side nav a:not([aria-current]):hover,#side .reach .button:hover,#side .reach button:hover{background:#2a2339}#side .reach .button:hover,#side .reach button:hover{background:#3a3150}}
 @media (prefers-reduced-motion:no-preference){#side{transition:transform .22s ease-out,visibility .22s}#side.open{transition:transform .22s ease-out}#shade{transition:opacity .22s,visibility .22s}}
