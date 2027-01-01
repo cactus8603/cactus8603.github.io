@@ -52,7 +52,7 @@ small{display:block;font-size:14px;line-height:1.45}
 .bar button{background:#15111b;color:#fff;padding:10px 14px;gap:9px;white-space:nowrap}
 #open::before{content:"";width:16px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
 @media (hover:hover){#side nav a:not([aria-current]):hover,#side .reach .button:hover,#side .reach button:hover{background:#2a2339}#side .reach .button:hover,#side .reach button:hover{background:#3a3150}}
-@media (prefers-reduced-motion:no-preference){#side{transition:transform .22s ease-out,visibility .22s}#shade{transition:opacity .22s,visibility .22s}}
+@media (prefers-reduced-motion:no-preference){#side{transition:transform .22s ease-out,visibility .22s}#side.open{transition:transform .22s ease-out}#shade{transition:opacity .22s,visibility .22s}}
 
 /* the street */
 #hero{position:relative;height:600px;height:clamp(560px,78svh,660px);overflow:hidden;background:#a8d8f0;color:#15111b;transition:color .5s}
@@ -84,6 +84,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .views button[aria-pressed=true]{background:#fff;color:#120f1c}
 .views button:disabled{opacity:.4;cursor:default}
 #camera{width:100%;margin-top:6px}
+#camera+small{margin-top:10px}
 #live:not(:empty){margin-top:8px}
 
 /* the way in to each page */
