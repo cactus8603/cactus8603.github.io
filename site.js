@@ -158,7 +158,7 @@ function stage(id, thing, placed, show, length) {
 {
   const room = new Darkroom(canvas), card = $('cover'), slide = $('evidence'), nth = (n) => n + (['', 'st', 'nd', 'rd'][n] || 'th'); let want = 'rest', at = null, held = null, told = '';
   const say = () => {
-    const [n, y] = room.rank, a = room.covered > 0.6, e = room.elsewhere > 0.6, z = room.score, part = Math.round(room.share * 100);
+    const [n, y] = room.rank, a = want ? want === 'on' : room.covered > 0.6, e = want ? want === 'off' : room.elsewhere > 0.6, z = room.score, part = Math.round(room.share * 100);
     $('rankNo').textContent = nth(n); $('rankYes').textContent = nth(y); slide.setAttribute('aria-valuetext', part + ' percent of the correction');
     const t = a ? (part > 50 ? 'Without the carrots in sight, the evidence is gone and the score drops below zero.' : 'The carrots are covered, and the score alone hardly notices.') : e && part > 50 ? 'The same area covered elsewhere changes almost nothing.' : part === 0 ? 'The score alone puts the photo without a carrot first.' : part < 100 ? 'With ' + part + '% of the evidence, the photo with all three is ' + nth(y) + '.' : 'With the evidence read, the photo with all three comes first.';
     $('rankNo').parentElement.parentElement.classList.toggle('faint', room.covered > 0.05 || room.elsewhere > 0.05);
