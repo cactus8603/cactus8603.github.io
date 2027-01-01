@@ -65,7 +65,7 @@ class Darkroom {
   }
   size(w, h, q) {
     if (this.w === w && this.h === h && this.q === q) return;
-    this.w = w; this.h = h; this.q = q; const tall = (this.tall = w < 700), m = this.make, per = (this.per = tall ? 5 : 10);
+    this.bits = []; this.w = w; this.h = h; this.q = q; const tall = (this.tall = w < 700), m = this.make, per = (this.per = tall ? 5 : 10);
     const room = Math.min(w - (tall ? 24 : 72), 1240), props = (this.props = w >= 1000), gap = tall ? 9 : 15; this.pw = (room - gap * (per - 1)) / per; this.ph = this.pw * 0.75; this.x0 = (w - room) / 2 + this.pw / 2; this.dx = this.pw + gap;
     this.low = tall ? 34 + 2 * (this.ph + 55) - 16 : 56 + this.ph + 54;          // the line with its prints ends here
     const mid = tall ? 16 : clamp(w * 0.05, 40, 84), side = tall ? (w - 40) / 2 : props ? (room - 300) / 2 : (w / 2 - mid / 2 - 28) / 1.24;   // beside the photos there is room for the grey card
