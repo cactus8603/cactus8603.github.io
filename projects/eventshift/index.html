@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EventShift | Shao-Kai Liu</title>
+<meta name="description" content="In the dark, lean on the event camera. A project by Shao-Kai Liu, ACVLab, NYCU.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://cactus8603.github.io/projects/eventshift/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191a3a'/%3E%3Ccircle cx='13' cy='16' r='8' fill='none' stroke='%234ae2ee' stroke-width='4'/%3E%3Ccircle cx='19' cy='16' r='8' fill='none' stroke='%23f43aac' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#804080">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cactus8603.github.io/projects/eventshift/">
+<meta property="og:title" content="EventShift | Shao-Kai Liu">
+<meta property="og:description" content="In the dark, lean on the event camera. A project by Shao-Kai Liu, ACVLab, NYCU.">
+<meta property="og:image" content="https://cactus8603.github.io/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An illustrated street at night, its moving cars and scooters traced in cyan and magenta.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../font/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css?973bbd28">
+<script type="speculationrules">{"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/cv/"},{"href_matches":"/projects/*"}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="eventshift">
+
+<aside id="side" aria-label="Menu">
+  <div class="who">
+    <div><a href="../../">Shao-Kai Liu <span lang="zh-Hant">劉紹楷</span></a><small>M.S. student, ACVLab, NYCU</small></div>
+    <button type="button" id="close">Close</button>
+  </div>
+  <nav aria-label="Pages">
+    <a class="alone" href="../../" style="--c:#4682b4">Home</a>
+    <p>Projects</p>
+    <ul>
+      <li><a href="../../projects/eventshift/" aria-current="page" style="--c:#f423e8">EventShift<small>Seeing at night</small></a></li>
+      <li><a href="../../projects/stablebridge/" style="--c:#6b8e23">StableBridge<small>Depth from two cameras</small></a></li>
+      <li><a href="../../projects/whom-to-trust/" style="--c:#faaa1e">Whom to Trust<small>Learning from feedback</small></a></li>
+      <li><a href="../../projects/rana/" style="--c:#dc143c">RANA<small>Image search</small></a></li>
+      <li><a href="../../projects/taki/" style="--c:#98fb98">TAKI<small>Tracing training data</small></a></li>
+    </ul>
+    <a class="last" href="../../cv/" style="--c:#804080">CV<small>Education and experience</small></a>
+  </nav>
+  <div class="reach"><a class="button" href="https://www.linkedin.com/in/kactus8603">LinkedIn</a><button type="button" data-qr>Show QR</button></div>
+</aside>
+<div id="shade"></div>
+
+<header class="bar">
+  <button type="button" id="open" aria-expanded="false" aria-controls="side">Menu</button>
+  <p><a href="../../">Shao-Kai Liu <span lang="zh-Hant">劉紹楷</span></a></p>
+  <button type="button" data-qr aria-label="Show QR code">QR</button>
+</header>
+
+<main>
+<div class="title in">
+  <p class="tag" style="--c:#f423e8">EventShift</p>
+  <h1>In the dark, lean on the event camera</h1>
+  <p class="lede">A normal camera sees little at night. An event camera still catches motion, but by day it can get in the way. EventShift decides from the light in each picture how far the events may correct the image model.</p>
+</div>
+
+<div class="in">
+  <div class="frames">
+        <figure><img src="../../img/day-camera.webp" width="279" height="189" alt="A city crossing in daylight"><figcaption>Camera by day</figcaption></figure>
+        <figure><img src="../../img/day-events.webp" width="279" height="189" alt="The same crossing as cyan and magenta event dots"><figcaption>Events by day</figcaption></figure>
+        <figure><img src="../../img/day-eventshift.webp" width="279" height="189" alt="EventShift's labels for the crossing: road, cars, people, trees"><figcaption>EventShift by day</figcaption></figure>
+        <figure><img src="../../img/day-truth.webp" width="279" height="189" alt="Human labels for the crossing"><figcaption>Human labels</figcaption></figure>
+        <figure><img src="../../img/night-camera.webp" width="279" height="189" alt="A road at night, almost black"><figcaption>Camera at night</figcaption></figure>
+        <figure><img src="../../img/night-events.webp" width="279" height="189" alt="The same road as event dots, with trees and lane marks clearly visible"><figcaption>Events at night</figcaption></figure>
+        <figure><img src="../../img/night-eventshift.webp" width="279" height="189" alt="EventShift's labels for the dark road: road, riders, trees"><figcaption>EventShift at night</figcaption></figure>
+        <figure><img src="../../img/night-truth.webp" width="279" height="189" alt="Human labels for the dark road"><figcaption>Human labels</figcaption></figure>
+      </div>
+  <p class="note">CoSEC dataset. Scores below compare with a matched baseline. The street on the <a href="../../">home page</a> runs on this paper's low-light budget.</p>
+</div>
+
+<div class="facts in">
+  <div class="big"><div><b>+4.58</b>mIoU at night, from 46.81 to 51.39</div><div><b>−0.16</b>mIoU by day, from 55.03 to 54.87</div></div>
+  <div>
+    <div class="paper"><cite>EventShift: Reliability-Aware Residual Adaptation for Day–Night RGB–Event Semantic Segmentation</cite><b>Shao-Kai Liu</b>, Yun-Tze Tsai, Chia-Yu Lin, Chia-Ming Lee, Chih-Chung Hsu. EBMV workshop, ECCV 2026.</div>
+    <div class="links"><a class="button" href="https://eventshift-seg.github.io/">Project page</a><a class="button" href="https://github.com/eventshift-seg/EventShift">Code</a></div>
+  </div>
+</div>
+
+<nav class="next" aria-label="Next page"><a class="in" href="../../projects/stablebridge/"><span>Next project: StableBridge</span><b>Before fixing an image, ask if the fix will hurt</b></a></nav>
+</main>
+
+
+<dialog id="card" aria-label="QR code for LinkedIn">
+  <p>Shao-Kai Liu</p>
+  <svg viewBox="-3 -3 35 35" role="img" aria-label="QR code that opens linkedin.com/in/kactus8603"><use href="#qr"/></svg>
+  <a href="https://www.linkedin.com/in/kactus8603">linkedin.com/in/kactus8603</a>
+  <button type="button">Close</button>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- QR code for https://www.linkedin.com/in/kactus8603 -->
+  <path id="qr" shape-rendering="crispEdges" fill="#15111b" d="M0 0h7v1h-7zM9 0h1v1h-1zM14 0h1v1h-1zM17 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h3v1h-3zM16 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h2v1h-2zM15 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h4v1h-4zM14 4h1v1h-1zM17 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h1v1h-1zM15 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM14 7h2v1h-2zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM12 8h1v1h-1zM16 8h4v1h-4zM22 8h5v1h-5zM0 9h6v1h-6zM7 9h1v1h-1zM12 9h2v1h-2zM17 9h3v1h-3zM21 9h4v1h-4zM28 9h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h7v1h-7zM22 10h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM13 11h1v1h-1zM19 11h3v1h-3zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM1 12h2v1h-2zM4 12h3v1h-3zM9 12h1v1h-1zM14 12h4v1h-4zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h4v1h-4zM16 13h7v1h-7zM24 13h1v1h-1zM28 13h1v1h-1zM0 14h3v1h-3zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM20 14h4v1h-4zM25 14h2v1h-2zM2 15h2v1h-2zM5 15h1v1h-1zM11 15h2v1h-2zM14 15h3v1h-3zM23 15h2v1h-2zM27 15h1v1h-1zM3 16h2v1h-2zM6 16h2v1h-2zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h3v1h-3zM19 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h2v1h-2zM10 17h2v1h-2zM13 17h2v1h-2zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h3v1h-3zM13 18h3v1h-3zM17 18h1v1h-1zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h2v1h-2zM7 19h2v1h-2zM13 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM20 19h5v1h-5zM27 19h1v1h-1zM0 20h1v1h-1zM5 20h2v1h-2zM8 20h1v1h-1zM10 20h3v1h-3zM14 20h5v1h-5zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM10 22h3v1h-3zM15 22h3v1h-3zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h3v1h-3zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h4v1h-4zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h3v1h-3zM15 26h5v1h-5zM21 26h7v1h-7zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h5v1h-5zM15 27h1v1h-1zM20 27h4v1h-4zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h5v1h-5z"/>
+</defs></svg>
+
+<script src="../../menu.js?7fe25767"></script>
+</body>
+</html>

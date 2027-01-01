@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TAKI | Shao-Kai Liu</title>
+<meta name="description" content="To predict the next training run, trust the last epochs. A project by Shao-Kai Liu, ACVLab, NYCU.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cactus8603.github.io/projects/taki/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191a3a'/%3E%3Ccircle cx='13' cy='16' r='8' fill='none' stroke='%234ae2ee' stroke-width='4'/%3E%3Ccircle cx='19' cy='16' r='8' fill='none' stroke='%23f43aac' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0c0d25">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cactus8603.github.io/projects/taki/">
+<meta property="og:title" content="TAKI | Shao-Kai Liu">
+<meta property="og:description" content="To predict the next training run, trust the last epochs. A project by Shao-Kai Liu, ACVLab, NYCU.">
+<meta property="og:image" content="https://cactus8603.github.io/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An illustrated street at night, its moving cars and scooters traced in cyan and magenta.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../font/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site.css?973bbd28">
+<script type="speculationrules">{"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/cv/"},{"href_matches":"/projects/*"}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="taki">
+
+<aside id="side" aria-label="Menu">
+  <div class="who">
+    <div><a href="../../">Shao-Kai Liu <span lang="zh-Hant">劉紹楷</span></a><small>M.S. student, ACVLab, NYCU</small></div>
+    <button type="button" id="close">Close</button>
+  </div>
+  <nav aria-label="Pages">
+    <a class="alone" href="../../" style="--c:#4682b4">Home</a>
+    <p>Projects</p>
+    <ul>
+      <li><a href="../../projects/eventshift/" style="--c:#f423e8">EventShift<small>Seeing at night</small></a></li>
+      <li><a href="../../projects/stablebridge/" style="--c:#6b8e23">StableBridge<small>Depth from two cameras</small></a></li>
+      <li><a href="../../projects/whom-to-trust/" style="--c:#faaa1e">Whom to Trust<small>Learning from feedback</small></a></li>
+      <li><a href="../../projects/rana/" style="--c:#dc143c">RANA<small>Image search</small></a></li>
+      <li><a href="../../projects/taki/" aria-current="page" style="--c:#98fb98">TAKI<small>Tracing training data</small></a></li>
+    </ul>
+    <a class="last" href="../../cv/" style="--c:#804080">CV<small>Education and experience</small></a>
+  </nav>
+  <div class="reach"><a class="button" href="https://www.linkedin.com/in/kactus8603">LinkedIn</a><button type="button" data-qr>Show QR</button></div>
+</aside>
+<div id="shade"></div>
+
+<header class="bar">
+  <button type="button" id="open" aria-expanded="false" aria-controls="side">Menu</button>
+  <p><a href="../../">Shao-Kai Liu <span lang="zh-Hant">劉紹楷</span></a></p>
+  <button type="button" data-qr aria-label="Show QR code">QR</button>
+</header>
+
+<main>
+<div class="title in">
+  <p class="tag" style="--c:#98fb98">TAKI</p>
+  <h1>To predict the next training run, trust the last epochs</h1>
+  <p class="lede">Which training images shaped what a model says? Trace it back through one whole training run, and most of what you find belongs to that run alone. TAKI plays back only the last epochs, where runs agree more, and spends the time it saves on more runs.</p>
+</div>
+
+<div class="scene">
+  <div class="view">
+    <canvas id="cinema" role="img" aria-label="An open-air cinema at night. Each projector is one training run. Two whole runs show a noisy screen; the last eight epochs of four runs show a rose."></canvas>
+  </div>
+  <div class="desk"><div class="in">
+    <div>
+      <label for="trace"><span>Cut the early epochs</span><span id="kept">20 of 20</span></label>
+      <input type="range" id="trace" class="film" min="0" max="20" value="0">
+      <div class="ends"><span>Start of training</span><span>End</span></div>
+    </div>
+    <div>
+      <div class="name"><span>What two runs agree on</span><span id="agree">11%</span></div>
+      <div class="meter"><div id="agreeFill"></div></div>
+      <small>Measured between real runs.</small>
+    </div>
+    <div>
+      <div class="views two-up" role="group" aria-label="Same compute, two ways to spend it">
+        <button type="button" data-plan="20,2">Two whole runs</button>
+        <button type="button" data-plan="8,4">TAKI: last 8 epochs, four runs</button>
+      </div>
+      <div class="blame"><canvas id="blame" width="16" height="16"></canvas><small class="say" id="takiSay"></small></div>
+    </div>
+    <small class="wide">A simulation. The rose stands for what all runs share, and the noise over it is set by the agreement measured between real runs (CIFAR-10, ResNet-9). The television and the maple are results on CIFAR-100, where TAKI used the last five epochs of seven runs; both are drawn here.</small>
+  </div></div>
+</div>
+
+<div class="facts in">
+  <div class="big"><div><b>.531</b>at predicting a new run, against <span style="white-space:nowrap">.379</span> for the best earlier method at equal compute</div><div><b>4 of 5</b>settings where it leads; it ties in the fifth</div></div>
+  <div>
+    <div class="paper"><cite>TAKI: Truncated Attribution across independent networK Instances</cite><b>Shao-Kai Liu</b>, Yuan-Kang Lee, Chih-Chung Hsu.</div>
+    <div class="links"><a class="button" href="https://cactus8603.github.io/taki/">Project page</a></div>
+  </div>
+</div>
+
+<nav class="next" aria-label="Next page"><a class="in" href="../../cv/"><span>After the projects: CV</span><b>Education and experience</b></a></nav>
+</main>
+
+
+<dialog id="card" aria-label="QR code for LinkedIn">
+  <p>Shao-Kai Liu</p>
+  <svg viewBox="-3 -3 35 35" role="img" aria-label="QR code that opens linkedin.com/in/kactus8603"><use href="#qr"/></svg>
+  <a href="https://www.linkedin.com/in/kactus8603">linkedin.com/in/kactus8603</a>
+  <button type="button">Close</button>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- QR code for https://www.linkedin.com/in/kactus8603 -->
+  <path id="qr" shape-rendering="crispEdges" fill="#15111b" d="M0 0h7v1h-7zM9 0h1v1h-1zM14 0h1v1h-1zM17 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h3v1h-3zM16 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h2v1h-2zM15 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h4v1h-4zM14 4h1v1h-1zM17 4h4v1h-4zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h1v1h-1zM15 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM14 7h2v1h-2zM19 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM12 8h1v1h-1zM16 8h4v1h-4zM22 8h5v1h-5zM0 9h6v1h-6zM7 9h1v1h-1zM12 9h2v1h-2zM17 9h3v1h-3zM21 9h4v1h-4zM28 9h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM11 10h7v1h-7zM22 10h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM13 11h1v1h-1zM19 11h3v1h-3zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM1 12h2v1h-2zM4 12h3v1h-3zM9 12h1v1h-1zM14 12h4v1h-4zM19 12h1v1h-1zM25 12h2v1h-2zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h4v1h-4zM16 13h7v1h-7zM24 13h1v1h-1zM28 13h1v1h-1zM0 14h3v1h-3zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM20 14h4v1h-4zM25 14h2v1h-2zM2 15h2v1h-2zM5 15h1v1h-1zM11 15h2v1h-2zM14 15h3v1h-3zM23 15h2v1h-2zM27 15h1v1h-1zM3 16h2v1h-2zM6 16h2v1h-2zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h3v1h-3zM19 16h1v1h-1zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM3 17h2v1h-2zM10 17h2v1h-2zM13 17h2v1h-2zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h3v1h-3zM13 18h3v1h-3zM17 18h1v1h-1zM22 18h2v1h-2zM26 18h1v1h-1zM0 19h1v1h-1zM3 19h2v1h-2zM7 19h2v1h-2zM13 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM20 19h5v1h-5zM27 19h1v1h-1zM0 20h1v1h-1zM5 20h2v1h-2zM8 20h1v1h-1zM10 20h3v1h-3zM14 20h5v1h-5zM20 20h5v1h-5zM26 20h3v1h-3zM8 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM10 22h3v1h-3zM15 22h3v1h-3zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h3v1h-3zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h4v1h-4zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h3v1h-3zM15 26h5v1h-5zM21 26h7v1h-7zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h5v1h-5zM15 27h1v1h-1zM20 27h4v1h-4zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h5v1h-5z"/>
+</defs></svg>
+
+<script src="../../street.js?4e4790f9"></script>
+<script src="../../scenes.js?f823016e"></script>
+<script src="../../play.js?cef457ec"></script>
+<script src="../../menu.js?7fe25767"></script>
+</body>
+</html>

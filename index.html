@@ -11,254 +11,51 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cactus8603.github.io/">
 <meta property="og:title" content="Shao-Kai Liu 劉紹楷">
-<meta property="og:description" content="When should a model trust what it sees? Computer vision and multimodal learning, ACVLab, NYCU.">
+<meta property="og:description" content="Shao-Kai Liu, master's student at ACVLab, NYCU. Computer vision and multimodal learning.">
 <meta property="og:image" content="https://cactus8603.github.io/img/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An illustrated street at night, its moving cars and scooters traced in cyan and magenta.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="font/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(font/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(font/barlow-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(font/barlow-latin-700-normal.woff2) format("woff2")}
-
-/* colours come from the labels that segmentation models paint on a street */
-:root{color-scheme:light;--bg:#fff;--ink:#1b1620;--soft:#5d5565;--line:#e2dce6;--road:#804080;--link:#7a3a7a;--panel:#f6f1f7;--bar:#804080;--old:#b9aebf}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15111b;--ink:#f1ecf4;--soft:#b3a9bd;--line:#352c3e;--road:#5f2f60;--link:#e0a4e0;--panel:#1f1927;--bar:#c983c9;--old:#6a5f75}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#15111b;--ink:#f1ecf4;--soft:#b3a9bd;--line:#352c3e;--road:#5f2f60;--link:#e0a4e0;--panel:#1f1927;--bar:#c983c9;--old:#6a5f75}
-
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Helvetica Neue",Arial,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
-h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0;padding:0}
-ul,ol{list-style:none}
-img,canvas,svg{display:block;max-width:100%}
-a{color:var(--link);text-underline-offset:3px}
-button,.button{font:600 16px/1.2 Barlow,"Helvetica Neue",Arial,sans-serif;min-height:44px;padding:10px 16px;border:0;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-:focus-visible{outline:3px solid #f0a;outline-offset:2px}
-.in{max-width:1240px;margin:0 auto;padding-left:max(4vw,20px);padding-right:max(4vw,20px)}
-
-/* the street */
-#hero{position:relative;height:600px;height:clamp(560px,78svh,660px);overflow:hidden;background:#a8d8f0;color:#15111b}
-#hero canvas{position:absolute;inset:0;width:100%;height:100%}
-#hero .in{position:relative;padding-top:14px}
-#hero,#hero a{transition:color .5s}
-#hero.dim,#hero.dim nav a{color:#fff}
-.top{display:flex;align-items:center;gap:26px;min-height:44px}
-.top p{font-weight:700;font-size:20px;margin-right:auto;line-height:1.2}
-.top p span{font-weight:400;margin-left:4px;white-space:nowrap}
-.top nav{display:none;gap:22px}
-.top nav a{color:#15111b;font-weight:600;padding:10px 0;text-decoration:none}
-.top nav a:hover{text-decoration:underline}
-.top button{background:#fff;color:#15111b;white-space:nowrap}
-h1{font-size:clamp(34px,5.4vw,56px);line-height:1.03;font-weight:700;letter-spacing:-.012em;max-width:11.5em;margin-top:clamp(12px,2.6vh,26px);text-wrap:balance}
-#hero .who{max-width:35em;margin-top:12px;font-size:clamp(16px,1.6vw,19px);line-height:1.4;font-weight:600}
-
-/* its controls */
-.desk{background:#120f1c;color:#f1ecf4}
-.desk .in{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 40px;padding-top:18px;padding-bottom:20px}
-.desk label,.desk .name{display:flex;justify-content:space-between;font-weight:600;line-height:1.3}
-.desk small{display:block;font-size:14px;line-height:1.45;color:#b9b0c6}
-.ends{display:flex;justify-content:space-between;font-size:14px;color:#b9b0c6;line-height:1.2}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block}
-input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#8fd0f2,#f2a77c 45%,#3a2c66 72%,#191a3a)}
-input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#8fd0f2,#f2a77c 45%,#3a2c66 72%,#191a3a)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #000a}
-input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 6px #000a}
-.meter{height:12px;border-radius:6px;background:#332b45;overflow:hidden;margin:16px 0}
-#fill{height:100%;width:30%;background:#4fe3e8}
-#budget{font-variant-numeric:tabular-nums}
-.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.views button,#camera{background:#2a2339;color:#f1ecf4;padding:10px 6px}
-.views button[aria-pressed=true]{background:#fff;color:#120f1c}
-.views button:disabled{opacity:.4;cursor:default}
-#camera{width:100%;margin-top:6px}
-#live:not(:empty){margin-top:8px}
-
-/* research */
-section>.in{padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-h2+p{color:var(--soft);max-width:40em;margin-top:10px}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.jump a{background:var(--panel);font-weight:600;font-size:16px;line-height:1.2;padding:12px 15px;border-radius:4px;text-decoration:none}
-.jump a:hover{text-decoration:underline}
-article{border-top:1px solid var(--line);padding-top:clamp(28px,3.4vw,46px);margin-top:clamp(32px,4.4vw,60px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px clamp(28px,4.4vw,64px)}
-h3{font-size:clamp(25px,2.7vw,33px);line-height:1.12;font-weight:700;letter-spacing:-.005em;text-wrap:balance}
-h3+p{margin-top:12px;max-width:36em}
-.big{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:20px}
-.big div{line-height:1.3;font-size:15px;color:var(--soft);max-width:15em}
-.big b{display:block;font-size:46px;line-height:1;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
-.big .less{font-weight:600}
-.paper{margin-top:20px;font-size:15px;line-height:1.5;color:var(--soft)}
-.paper cite{display:block;font-style:normal;font-weight:600;color:var(--ink)}
-.paper b{color:var(--ink);font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px}
-.links a{font-weight:600;padding:10px 0;font-size:16px}
-figcaption,.note{font-size:14px;line-height:1.4;color:var(--soft)}
-.note{margin-top:12px}
-
-.frames{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:10px 8px}
-.frames img{width:100%;aspect-ratio:279/189;object-fit:cover;border-radius:3px;background:#000}
-.frames figcaption{margin-top:4px}
-.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pairs>div{background:var(--panel);padding:10px;border-radius:4px}
-.pairs h4{margin:0 0 8px;font-size:17px;line-height:1.2}
-.pairs img{width:100%;aspect-ratio:376/184;object-fit:cover;border-radius:3px}
-.pairs figcaption{margin:4px 0 10px}
-.pairs strong{display:block;font-size:17px;line-height:1.25;border-top:1px solid var(--line);padding-top:10px}
-
-.bars{display:grid;gap:14px}
-.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;line-height:1.3}
-.bars i{grid-column:1/3;height:16px;display:block;background:var(--panel);border-radius:2px;overflow:hidden}
-.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--bar)}
-.bars .old i::before{background:var(--old)}
-.bars span:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums}
-/* the two scenes */
-.stage{color:#f6eef0}
-#rana{background:#3a1016}
-#taki{background:#0c0d25}
-.stage>.head{display:grid;grid-template-columns:minmax(0,1fr);gap:20px clamp(28px,4.4vw,64px);padding-bottom:clamp(24px,3vw,38px)}
-.stage .big{margin-top:0}
-.stage .big div,.stage .paper,.stage .ends,.stage .desk small{color:#d9c3c9}
-.stage .big b,.stage .paper b,.stage cite{color:#fff}
-.stage .links a{color:#ffc9dc}
-#taki .big div,#taki .paper,#taki .ends,#taki .desk small{color:#bfc3dc}
-#taki .links a{color:#9fe9f0}
-.view{position:relative;overflow:hidden}
-.view canvas{width:100%}
-#darkroom{height:445px;height:calc(182px + 67.5vw)}
-#cinema{height:400px;height:calc(300px + 26vw)}
-#rana .desk{background:#15070b}
-#taki .desk{background:#0b0b1c}
-.stage .desk .in{padding-top:20px;padding-bottom:clamp(28px,3vw,40px)}
-.stage .desk .views button{background:#ffffff1c;color:#fff;font-size:15px}
-.stage .desk .views button[aria-pressed=true]{background:#fff;color:#15111b}
-.views.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.views.two-up{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
-.desk .say{margin-top:10px;font-size:16px;color:#fff!important;min-height:2.9em}
-#rana input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffa043,#5b3a4a 45%,#4ae2ee)}
-#rana input[type=range]::-moz-range-track{background:linear-gradient(90deg,#ffa043,#5b3a4a 45%,#4ae2ee)}
-.film{--cut:0%}
-.film::-webkit-slider-runnable-track{height:28px!important;border-radius:3px!important;background:repeating-linear-gradient(90deg,#0b0b1c 0 3px,#0000 3px 9px) 0 3px/100% 3px no-repeat,repeating-linear-gradient(90deg,#0b0b1c 0 3px,#0000 3px 9px) 0 22px/100% 3px no-repeat,repeating-linear-gradient(90deg,#0000 0 calc(5% - 2px),#0b0b1c calc(5% - 2px) 5%),linear-gradient(90deg,#4b4666 var(--cut),#4ae2ee var(--cut))!important}
-.film::-moz-range-track{height:28px;border-radius:3px;background:repeating-linear-gradient(90deg,#0000 0 calc(5% - 2px),#0b0b1c calc(5% - 2px) 5%),linear-gradient(90deg,#4b4666 var(--cut),#4ae2ee var(--cut))}
-.film::-webkit-slider-thumb{width:14px!important;height:42px!important;margin-top:-7px!important;border-radius:4px!important}
-.film::-moz-range-thumb{width:14px;height:42px;border-radius:4px}
-#agreeFill{height:100%;background:linear-gradient(90deg,#4ae2ee,#fff 60%,#f43aac)}
-.ranks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ranks b{display:block;font-size:46px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.ranks div:first-child b{color:#ffa043}
-.ranks div:last-child b{color:#4ae2ee}
-.ranks span{font-size:15px;line-height:1.3;color:#d9c3c9}
-.ranks.faint{opacity:.35}
-.blame{min-height:58px;display:flex;gap:12px;align-items:flex-start;margin-top:12px}
-.blame .say{margin-top:0}
-#blame{width:56px;height:56px;flex:none;image-rendering:pixelated;border-radius:3px}
-#cover{position:absolute;left:0;top:0;padding:0;min-height:0;background:#8b8b8b;color:#15111b;border-radius:2px;box-shadow:0 3px 10px #000a,inset 0 0 0 1.5px #ffffff80;font-size:14px;touch-action:none;cursor:grab;visibility:hidden}
-#cover:active{cursor:grabbing}
-#cover::after{content:"";position:absolute;inset:-12px}
-@keyframes nudge{0%,86%,100%{translate:0}90%{translate:0 -5px}94%{translate:0 3px}}
-@media (prefers-reduced-motion:no-preference){#cover.hint{animation:nudge 3.4s infinite}}
-
-.more{display:grid;grid-template-columns:minmax(0,1fr);gap:20px clamp(28px,4.4vw,64px)}
-.more h3{font-size:22px}
-.more .paper{margin-top:0}
-
-/* results, on the road */
-#results{background:var(--road);color:#fff}
-#results .in{padding-top:clamp(36px,4.6vw,60px);padding-bottom:clamp(36px,4.6vw,60px)}
-#results h2::after{content:"";display:block;height:7px;margin:22px 0 26px;background:repeating-linear-gradient(90deg,#fff 0 54px,#0000 54px 92px)}
-#results ul{display:grid;grid-template-columns:minmax(0,1fr);gap:26px clamp(28px,4vw,56px)}
-#results b{display:block;font-size:clamp(68px,8.6vw,108px);line-height:.86;letter-spacing:-.03em;margin-bottom:12px}
-#results strong{display:block;font-size:20px;line-height:1.25;font-weight:600}
-#results span{display:block;font-size:16px;line-height:1.45;margin-top:4px;color:#f6e8f6}
-
-/* path and contact */
-#about .in{display:grid;grid-template-columns:minmax(0,1fr);gap:34px clamp(28px,6vw,90px)}
-#about .say p{color:var(--ink);font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:16px;max-width:32em}
-.path li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:0 16px;line-height:1.4}
-.path li:last-child{border-bottom:1px solid var(--line)}
-.path time,.path .when{color:var(--soft);font-variant-numeric:tabular-nums}
-.path b{font-weight:600;display:block}
-#contact{background:var(--panel)}
-#contact .in{padding-top:clamp(36px,4.6vw,60px);padding-bottom:clamp(28px,3vw,40px)}
-#contact svg{display:none;width:170px;height:170px;background:#fff;border-radius:6px}
-#contact .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-#contact .button{background:var(--road);color:#fff}
-#contact .go button{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-#foot{width:100%;height:clamp(110px,13vw,170px);background:var(--panel)}
-footer{background:#804080;color:#fff}
-footer .in{padding-top:18px;padding-bottom:26px;font-size:14px;line-height:1.5}
-footer a{color:#fff}
-
-dialog{border:0;border-radius:8px;padding:22px;background:#fff;color:#15111b;text-align:center;width:min(360px,calc(100vw - 32px))}
-dialog::backdrop{background:#0b0914cc}
-dialog svg{width:100%;height:auto}
-dialog p{font-weight:700;font-size:20px;line-height:1.25}
-dialog a{color:#7a3a7a;display:block;margin:2px 0 14px;overflow-wrap:anywhere}
-dialog button{width:100%;background:#15111b;color:#fff}
-
-@media (min-width:640px){
-  .pairs{gap:16px}
-  #results ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .more{grid-template-columns:1fr 1fr}.more h3{grid-column:1/3}
-}
-@media (min-width:700px){#darkroom,#cinema{height:540px}}
-@media (min-width:760px){
-  .frames{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:12px}
-  .lead .text{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(28px,4.4vw,64px)}
-  .lead .big{margin-top:0}
-  .desk .in{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stage .desk .in>:nth-child(3),.desk .wide{grid-column:1/3}
-  .stage .head{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-  #desk .pick{grid-column:1/3;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:6px 6px;align-items:start}
-  #camera{margin-top:0}
-  #contact .in{display:flex;justify-content:space-between;align-items:center;gap:40px}
-  #contact svg{display:block;flex:none}
-  #contact .go button{display:none}
-  #desk .pick small{grid-column:1/3}
-}
-@media (min-width:900px){
-  .top nav{display:flex}
-  .two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
-  .flip .text{order:2}
-  #about .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-}
-@media (min-width:1080px){
-  #hero{height:clamp(480px,calc(100svh - 168px),680px)}
-  .desk .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
-  .stage .desk .in>:nth-child(3){grid-column:3}
-  .desk .wide{grid-column:1/4}
-  #desk .pick{grid-column:3}
-}
-/* on a phone, the control that changes the picture comes right under it */
-@media (max-width:759px){#rana .ranks{order:1}#taki .desk .in>:nth-child(3){order:-1}.desk .wide{order:2}}
-@media (max-width:639px){.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.big div:only-child{grid-column:1/3}}
-@media (max-width:359px){.big b{font-size:40px}h1{font-size:30px}#hero .who{font-size:15px}.top{gap:12px}.top p{font-size:18px}.top button{padding:10px 12px}}
-/* a phone held sideways: every picture fits the low screen */
-@media (max-height:500px) and (orientation:landscape){
-  #hero{height:max(330px,100svh)}
-  h1{font-size:clamp(25px,3.7vw,32px);margin-top:2px;max-width:none}
-  #hero .who{font-size:15px;margin-top:6px;max-width:44em}
-}
-@media (max-height:500px) and (min-width:700px){#darkroom,#cinema{height:max(350px,100svh)}}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media print{#desk,#foot,dialog{display:none}#hero{height:300px}}
-</style>
+<link rel="stylesheet" href="site.css?973bbd28">
+<script type="speculationrules">{"prefetch":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/cv/"},{"href_matches":"/projects/*"}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
+<body class="home">
 
+<aside id="side" aria-label="Menu">
+  <div class="who">
+    <div><a href="./">Shao-Kai Liu <span lang="zh-Hant">劉紹楷</span></a><small>M.S. student, ACVLab, NYCU</small></div>
+    <button type="button" id="close">Close</button>
+  </div>
+  <nav aria-label="Pages">
+    <a class="alone" href="./" aria-current="page" style="--c:#4682b4">Home</a>
+    <p>Projects</p>
+    <ul>
+      <li><a href="projects/eventshift/" style="--c:#f423e8">EventShift<small>Seeing at night</small></a></li>
+      <li><a href="projects/stablebridge/" style="--c:#6b8e23">StableBridge<small>Depth from two cameras</small></a></li>
+      <li><a href="projects/whom-to-trust/" style="--c:#faaa1e">Whom to Trust<small>Learning from feedback</small></a></li>
+      <li><a href="projects/rana/" style="--c:#dc143c">RANA<small>Image search</small></a></li>
+      <li><a href="projects/taki/" style="--c:#98fb98">TAKI<small>Tracing training data</small></a></li>
+    </ul>
+    <a class="last" href="cv/" style="--c:#804080">CV<small>Education and experience</small></a>
+  </nav>
+  <div class="reach"><a class="button" href="https://www.linkedin.com/in/kactus8603">LinkedIn</a><button type="button" data-qr>Show QR</button></div>
+</aside>
+<div id="shade"></div>
+
+<header class="bar">
+  <button type="button" id="open" aria-expanded="false" aria-controls="side">Menu</button>
+  <p><a href="./">Shao-Kai Liu <span lang="zh-Hant">劉紹楷</span></a></p>
+  <button type="button" data-qr aria-label="Show QR code">QR</button>
+</header>
+
+<main>
 <header id="hero">
   <canvas id="street" role="img" aria-label="An illustrated city street with scooters, cars and shops, going from day to night. As it gets dark, cyan and magenta dots from a simulated event camera trace everything that moves."></canvas>
   <div class="in">
-    <div class="top">
-      <p>Shao-Kai Liu <span lang="zh-Hant">劉紹楷</span></p>
-      <nav aria-label="Sections"><a href="#research">Research</a><a href="#results">Results</a><a href="#about">About</a></nav>
-      <button type="button" data-qr>Show QR</button>
-    </div>
     <h1>When should a model trust what it sees?</h1>
-    <p class="who">Master's student at ACVLab, National Yang Ming Chiao Tung University, Taiwan. Computer vision and multimodal learning.</p>
+    <p class="say">Master's student at ACVLab, National Yang Ming Chiao Tung University, Taiwan. Computer vision and multimodal learning.</p>
   </div>
 </header>
 
@@ -288,210 +85,18 @@ dialog button{width:100%;background:#15111b;color:#fff}
   </div>
 </div>
 
-<main>
-<section id="research"><div class="in">
-  <h2>Five projects on that question</h2>
-  <p>In each one, a model has to decide what to believe: a sensor, a repaired image, an adviser, its own score, or its own training run.</p>
-  <nav class="jump" aria-label="Projects"><a href="#eventshift">EventShift</a><a href="#stablebridge">StableBridge</a><a href="#whom-to-trust">Whom to Trust</a><a href="#rana">RANA</a><a href="#taki">TAKI</a></nav>
-
-  <article class="lead" id="eventshift">
-    <div class="text">
-      <div>
-        <h3>In the dark, lean on the event camera</h3>
-        <p>A normal camera sees little at night. An event camera still catches motion, but by day it can get in the way. EventShift decides from the light in each picture how far the events may correct the image model.</p>
-        <div class="paper">
-        <cite>EventShift: Reliability-Aware Residual Adaptation for Day–Night RGB–Event Semantic Segmentation</cite>
-        <b>Shao-Kai Liu</b>, Yun-Tze Tsai, Chia-Yu Lin, Chia-Ming Lee, Chih-Chung Hsu. EBMV workshop, ECCV 2026.
-        </div>
-        <div class="links"><a href="https://eventshift-seg.github.io/">Project page</a><a href="https://github.com/eventshift-seg/EventShift">Code</a></div>
-      </div>
-      <div>
-        <div class="big">
-          <div><b>+4.58</b>mIoU at night, from 46.81 to 51.39</div>
-          <div><b>−0.16</b>mIoU by day, from 55.03 to 54.87</div>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="frames">
-        <figure><img src="img/day-camera.webp" width="279" height="189" alt="A city crossing in daylight" loading="lazy"><figcaption>Camera by day</figcaption></figure>
-        <figure><img src="img/day-events.webp" width="279" height="189" alt="The same crossing as cyan and magenta event dots" loading="lazy"><figcaption>Events by day</figcaption></figure>
-        <figure><img src="img/day-eventshift.webp" width="279" height="189" alt="EventShift's labels for the crossing: road, cars, people, trees" loading="lazy"><figcaption>EventShift by day</figcaption></figure>
-        <figure><img src="img/day-truth.webp" width="279" height="189" alt="Human labels for the crossing" loading="lazy"><figcaption>Human labels</figcaption></figure>
-        <figure><img src="img/night-camera.webp" width="279" height="189" alt="A road at night, almost black" loading="lazy"><figcaption>Camera at night</figcaption></figure>
-        <figure><img src="img/night-events.webp" width="279" height="189" alt="The same road as event dots, with trees and lane marks clearly visible" loading="lazy"><figcaption>Events at night</figcaption></figure>
-        <figure><img src="img/night-eventshift.webp" width="279" height="189" alt="EventShift's labels for the dark road: road, riders, trees" loading="lazy"><figcaption>EventShift at night</figcaption></figure>
-        <figure><img src="img/night-truth.webp" width="279" height="189" alt="Human labels for the dark road" loading="lazy"><figcaption>Human labels</figcaption></figure>
-      </div>
-      <p class="note">CoSEC dataset. Scores compare with a matched baseline.</p>
-    </div>
-  </article>
-
-  <article class="two" id="stablebridge">
-    <div class="text">
-      <h3>Before fixing an image, ask if the fix will hurt</h3>
-      <p>Denoising helps a stereo model on a noisy pair and harms it on a clean one. StableBridge leaves the model frozen and learns when to clean its input and when to leave it alone.</p>
-      <div class="big"><div><b>−5.08%</b>error on corrupted crops, with clean ones unchanged</div></div>
-      <div class="paper">
-        <cite>CroCo-StableBridge: Risk-Aware Input Routing for a Frozen Stereo Matcher</cite>
-        <b>Shao-Kai Liu</b>, Yun-Tze Tsai, Chih-Chung Hsu. RoCo-Spring, NeurIPS 2026.
-      </div>
-      <div class="links"><a href="https://cactus8603.github.io/stablebridge-stereo/">Project page</a><a href="https://github.com/cactus8603/stablebridge-stereo">Code</a><a href="https://neurips.cc/virtual/2026/179035">NeurIPS</a></div>
-    </div>
-    <div>
-      <div class="pairs">
-        <div>
-          <h4>Noisy pair</h4>
-          <figure><img src="img/noisy-input.webp" width="376" height="184" alt="A grainy picture of stones and a branch" loading="lazy"><figcaption>Input</figcaption></figure>
-          <figure><img src="img/noisy-before.webp" width="376" height="184" alt="Error map before denoising" loading="lazy"><figcaption>As it is: 0.932 px</figcaption></figure>
-          <figure><img src="img/noisy-denoised.webp" width="376" height="184" alt="Error map after denoising, slightly darker" loading="lazy"><figcaption>Denoised: 0.840 px</figcaption></figure>
-          <strong>So denoise it.</strong>
-        </div>
-        <div>
-          <h4>Clean pair</h4>
-          <figure><img src="img/clean-input.webp" width="376" height="184" alt="The same picture without grain" loading="lazy"><figcaption>Input</figcaption></figure>
-          <figure><img src="img/clean-before.webp" width="376" height="184" alt="Error map before denoising" loading="lazy"><figcaption>As it is: 0.497 px</figcaption></figure>
-          <figure><img src="img/clean-denoised.webp" width="376" height="184" alt="Error map after denoising, slightly brighter" loading="lazy"><figcaption>Denoised: 0.508 px</figcaption></figure>
-          <strong>So leave it alone.</strong>
-        </div>
-      </div>
-      <p class="note">Spring benchmark. In the error maps, brighter means a larger error.</p>
-    </div>
-  </article>
-
-  <article class="two flip" id="whom-to-trust">
-    <div class="text">
-      <h3>Show it who was right lately, not everything that happened</h3>
-      <p>Two forecasters disagree every day, and the reliable one quietly changes. Vision-language models barely notice when they read the full record. Give them a count of the last five days and they follow the change almost fully.</p>
-      <div class="paper">
-        <cite>Learning Whom to Trust from Feedback: How History Format Shapes In-Context Learning in Vision-Language Models</cite>
-        <b>Shao-Kai Liu</b>, Chia-Yu Lin, Chih-Chung Hsu. NeuroAI 2.0 workshop, AAAI 2027.
-      </div>
-      <div class="links"><a href="https://cactus8603.github.io/Learning-Whom-to-Trust-from-Feedback/">Play the task</a><a href="https://github.com/cactus8603/Learning-Whom-to-Trust-from-Feedback">Code</a></div>
-    </div>
-    <div>
-      <ul class="bars">
-        <li><span>Full record of every day</span><span>−0.03</span><i style="--w:0%"></i></li>
-        <li><span>Only who was right each day</span><span>+0.19</span><i style="--w:19%"></i></li>
-        <li><span>Counts over the last 5 days</span><span>+0.96</span><i style="--w:96%"></i></li>
-        <li class="old"><span>Bayesian learner, for comparison</span><span>+0.92</span><i style="--w:92%"></i></li>
-      </ul>
-      <p class="note">How far choices follow the swap: 0 is not at all, 1 is fully. Mean of five open models.</p>
-    </div>
-  </article>
-
-</div></section>
-
-<section class="stage" id="rana">
-  <div class="in head">
-    <div>
-      <h3>Read the evidence that the score leaves out</h3>
-      <p>Ask for photos with a bowl, a carrot and a person, and the top result may have no carrot. The model had already worked out that it was missing. Its score did not say so. RANA reads that evidence and corrects the score, with the model unchanged.</p>
-    </div>
-    <div>
-      <div class="big"><div><b>56%</b>of such errors repaired on one reranker, 64% on another</div><div><b>6,145</b>fitted parameters</div></div>
-      <div class="paper">
-        <cite>RANA: Reading Activations Neglected by Answers for Conjunctive Image Retrieval</cite>
-        <b>Shao-Kai Liu</b>, Yuan-Kang Lee, Chih-Chung Hsu.
-      </div>
-      <div class="links"><a href="https://cactus8603.github.io/rana/">Project page, with the photos</a></div>
-    </div>
-  </div>
-  <div class="view">
-    <canvas id="darkroom" role="img" aria-label="A darkroom. Ten prints hang on a line in ranked order. As the evidence is read, the photo with a bowl, a carrot and a person moves from ninth to first, and the photo without a carrot falls from first to fifth."></canvas>
-    <button type="button" id="cover" aria-label="Grey card. Drag it over the carrots, or move it with the arrow keys."><span>drag</span></button>
-  </div>
-  <div class="desk"><div class="in">
-    <div>
-      <label for="evidence">Read the evidence</label>
-      <input type="range" id="evidence" min="0" max="20" value="0">
-      <div class="ends"><span>Score alone</span><span>With RANA</span></div>
-    </div>
-    <div class="ranks">
-      <div><b id="rankNo">1st</b><span>no carrot</span></div>
-      <div><b id="rankYes">9th</b><span>bowl, carrot, person</span></div>
-    </div>
-    <div>
-      <div class="views three" role="group" aria-label="Where the grey card lies">
-        <button type="button" data-cover="on">Cover the carrots</button>
-        <button type="button" data-cover="off">Cover elsewhere</button>
-        <button type="button" data-cover="rest">Take it off</button>
-      </div>
-      <small class="say" id="ranaSay">The score alone puts the photo without a carrot first.</small>
-    </div>
-    <small class="wide">Real scores and ranks for two photos from the paper. The pictures and the lit patches are drawings and the other eight prints are left blank. The ranks are for the uncovered photo, and values between the measured covers are interpolated.</small>
-  </div></div>
+<section class="tiles in">
+    <h2>Five projects on that question</h2>
+    <p>In each one, a model has to decide what to believe: a sensor, a repaired image, an adviser, its own score, or its own training run.</p>
+    <ul>
+      <li><a href="projects/eventshift/"><span class="pic"><img src="img/tile-eventshift.webp" width="560" height="350" alt=""></span><span><b>EventShift</b><span>In the dark, lean on the event camera</span></span></a></li>
+      <li><a href="projects/stablebridge/"><span class="pic"><img src="img/tile-stablebridge.webp" width="560" height="350" alt=""></span><span><b>StableBridge</b><span>Before fixing an image, ask if the fix will hurt</span></span></a></li>
+      <li><a href="projects/whom-to-trust/"><span class="pic"><svg viewBox="0 0 560 350" aria-hidden="true"><rect width="560" height="350" fill="#faaa1e"/><g transform="translate(0 72)"><g font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="27" fill="#15111b"><text x="30" y="97">Tim</text><text x="30" y="159">Joe</text></g><rect x="92" y="70" width="34" height="34" rx="4" fill="#15111b"/><rect x="136" y="70" width="34" height="34" rx="4" fill="#15111b"/><rect x="180" y="70" width="34" height="34" rx="4" fill="#15111b"/><rect x="224" y="70" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="268" y="70" width="34" height="34" rx="4" fill="#15111b"/><rect x="312" y="70" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="356" y="70" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="400" y="70" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="444" y="70" width="34" height="34" rx="4" fill="#15111b"/><rect x="488" y="70" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="92" y="132" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="136" y="132" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="180" y="132" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="224" y="132" width="34" height="34" rx="4" fill="#15111b"/><rect x="268" y="132" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="312" y="132" width="34" height="34" rx="4" fill="#15111b"/><rect x="356" y="132" width="34" height="34" rx="4" fill="#15111b"/><rect x="400" y="132" width="34" height="34" rx="4" fill="#15111b"/><rect x="444" y="132" width="34" height="34" rx="4" fill="none" stroke="#15111b" stroke-opacity=".38" stroke-width="3"/><rect x="488" y="132" width="34" height="34" rx="4" fill="#15111b"/></g></svg></span><span><b>Whom to Trust</b><span>Show it who was right lately, not everything that happened</span></span></a></li>
+      <li><a href="projects/rana/"><span class="pic"><img src="img/tile-rana.webp" width="864" height="540" alt=""></span><span><b>RANA</b><span>Read the evidence that the score leaves out</span></span></a></li>
+      <li><a href="projects/taki/"><span class="pic"><img src="img/tile-taki.webp" width="864" height="540" alt=""></span><span><b>TAKI</b><span>To predict the next training run, trust the last epochs</span></span></a></li>
+      <li><a href="cv/"><span class="pic"><svg viewBox="0 0 560 350" aria-hidden="true"><rect width="560" height="350" fill="#804080"/><g font-family="Barlow,Arial,sans-serif" font-weight="700" font-size="96" letter-spacing="-3" fill="#fff" text-anchor="middle"><text x="104" y="172">2nd</text><text x="284" y="172">2nd</text><text x="456" y="172">3rd</text></g><path d="M0 254h560" stroke="#fff" stroke-width="11" stroke-dasharray="76 50" stroke-dashoffset="-18"/></svg></span><span><b>CV</b><span>Education, experience, three podiums and papers</span></span></a></li>
+    </ul>
 </section>
-
-<section class="stage" id="taki">
-  <div class="in head">
-    <div>
-      <h3>To predict the next training run, trust the last epochs</h3>
-      <p>Which training images shaped what a model says? Trace it back through one whole training run, and most of what you find belongs to that run alone. TAKI plays back only the last epochs, where runs agree more, and spends the time it saves on more runs.</p>
-    </div>
-    <div>
-      <div class="big"><div><b>.531</b>at predicting a new run, against <span style="white-space:nowrap">.379</span> for the best earlier method at equal compute</div><div><b>4 of 5</b>settings where it leads; it ties in the fifth</div></div>
-      <div class="paper">
-        <cite>TAKI: Truncated Attribution across independent networK Instances</cite>
-        <b>Shao-Kai Liu</b>, Yuan-Kang Lee, Chih-Chung Hsu.
-      </div>
-      <div class="links"><a href="https://cactus8603.github.io/taki/">Project page</a></div>
-    </div>
-  </div>
-  <div class="view">
-    <canvas id="cinema" role="img" aria-label="An open-air cinema at night. Each projector is one training run. Two whole runs show a noisy screen; the last eight epochs of four runs show a rose."></canvas>
-  </div>
-  <div class="desk"><div class="in">
-    <div>
-      <label for="trace"><span>Cut the early epochs</span><span id="kept">20 of 20</span></label>
-      <input type="range" id="trace" class="film" min="0" max="20" value="0">
-      <div class="ends"><span>Start of training</span><span>End</span></div>
-    </div>
-    <div>
-      <div class="name"><span>What two runs agree on</span><span id="agree">11%</span></div>
-      <div class="meter"><div id="agreeFill"></div></div>
-      <small>Measured between real runs.</small>
-    </div>
-    <div>
-      <div class="views two-up" role="group" aria-label="Same compute, two ways to spend it">
-        <button type="button" data-plan="20,2">Two whole runs</button>
-        <button type="button" data-plan="8,4">TAKI: last 8 epochs, four runs</button>
-      </div>
-      <div class="blame"><canvas id="blame" width="16" height="16"></canvas><small class="say" id="takiSay"></small></div>
-    </div>
-    <small class="wide">A simulation. The rose stands for what all runs share, and the noise over it is set by the agreement measured between real runs (CIFAR-10, ResNet-9). The television and the maple are results on CIFAR-100, where TAKI used the last five epochs of seven runs; both are drawn here.</small>
-  </div></div>
-</section>
-
-<section><div class="in">
-  <div class="more">
-    <h3>More with the lab</h3>
-    <div class="paper"><cite>EventRestormer with Training Recipe Optimization for Event-Guided Brightness Adjustment</cite>Yun-Tze Tsai, <b>Shao-Kai Liu</b>, Chia-Yu Lin, Chia-Ming Lee, Chih-Chung Hsu. EBMV workshop, ECCV 2026. Second in the SEE Challenge.</div>
-    <div class="paper"><cite>EvLCD: Event-Guided WDR Image Restoration with Brightness-Prompt Conditioning</cite>Chia-Yu Lin, Yun-Tze Tsai, <b>Shao-Kai Liu</b>, Rong-Lin Jian, Chia-Ming Lee, Chih-Chung Hsu. EBMV workshop, ECCV 2026. Fourth in the SEE Challenge.</div>
-  </div>
-</div></section>
-
-<section id="results"><div class="in">
-  <h2>Three challenges, three podiums</h2>
-  <ul>
-    <li><b>2nd</b><strong>Event-guided semantic segmentation</strong><span>EBMV at ECCV 2026, 41.11 mIoU, with a system built on the EventShift idea. First author, with Chia-Yu Lin and Yun-Tze Tsai.</span></li>
-    <li><b>2nd</b><strong>Event-guided brightness adjustment</strong><span>SEE Challenge, EBMV at ECCV 2026, 23.09 dB, with EventRestormer. Second author, with Yun-Tze Tsai, Chia-Ming Lee and Chih-Chung Hsu. <a href="https://arxiv.org/html/2609.29347v1" style="color:#fff">Official report</a></span></li>
-    <li><b>3rd</b><strong>Robust stereo matching</strong><span>RoCo-Spring at NeurIPS 2026, with StableBridge. First author, with Yun-Tze Tsai and Chih-Chung Hsu.</span></li>
-  </ul>
-</div></section>
-
-<section id="about"><div class="in">
-  <div class="say">
-    <h2>About me</h2>
-    <p>I am a first-year master's student at ACVLab, advised by Prof. Chih-Chung Hsu. I work on models that stay reliable when their input does not: roads at night, noisy stereo pairs, advice that stops being right.</p>
-  </div>
-  <ol class="path">
-    <li><span class="when">2026 to now</span><div><b>National Yang Ming Chiao Tung University</b>M.S. student, ACVLab</div></li>
-    <li><span class="when">2022 to 2026</span><div><b>Academia Sinica</b>Machine learning research assistant from 2023, student intern before that. Generative AI and text recognition at the Institute of History and Philology</div></li>
-    <li><span class="when">2024 to 2025</span><div><b>Takumi Vision</b>Part-time AI engineer. Built a people-counting model, from labelling the data to live deployment</div></li>
-    <li><span class="when">2018 to 2023</span><div><b>National Taiwan Normal University</b>B.S., Computer Science and Information Engineering</div></li>
-  </ol>
-</div></section>
 
 <section id="contact"><div class="in">
   <div>
@@ -520,7 +125,8 @@ dialog button{width:100%;background:#15111b;color:#fff}
 </defs></svg>
 
 <script src="street.js?4e4790f9"></script>
-<script src="scenes.js?f823016e"></script>
-<script src="site.js?cd2ce23e"></script>
+<script src="home.js?e813f6d0"></script>
+<script src="foot.js?4db97d0b"></script>
+<script src="menu.js?7fe25767"></script>
 </body>
 </html>
