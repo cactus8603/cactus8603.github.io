@@ -129,7 +129,7 @@ figcaption,.note{font-size:14px;line-height:1.4;color:var(--soft)}
 .view{position:relative;overflow:hidden}
 .view canvas{width:100%}
 #darkroom{height:445px;height:calc(182px + 67.5vw)}
-#cinema{height:500px}
+#cinema{height:400px;height:calc(300px + 26vw)}
 #rana .desk{background:#15070b}
 #taki .desk{background:#0b0b1c}
 .stage .desk .in{padding-top:20px;padding-bottom:clamp(28px,3vw,40px)}
@@ -232,7 +232,10 @@ dialog button{width:100%;background:#15111b;color:#fff}
   .desk .wide{grid-column:1/4}
   #desk .pick{grid-column:3}
 }
-@media (max-width:359px){h1{font-size:30px}#hero .who{font-size:15px}.top{gap:12px}.top p{font-size:18px}.top button{padding:10px 12px}}
+/* on a phone, the control that changes the picture comes right under it */
+@media (max-width:759px){#rana .ranks{order:1}#taki .desk .in>:nth-child(3){order:-1}.desk .wide{order:2}}
+@media (max-width:639px){.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}.big div:only-child{grid-column:1/3}}
+@media (max-width:359px){.big b{font-size:40px}h1{font-size:30px}#hero .who{font-size:15px}.top{gap:12px}.top p{font-size:18px}.top button{padding:10px 12px}}
 /* a phone held sideways: every picture fits the low screen */
 @media (max-height:500px) and (orientation:landscape){
   #hero{height:max(330px,100svh)}

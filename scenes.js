@@ -170,7 +170,7 @@ class Cinema {
   }
   size(w, h, q) {
     if (this.w === w && this.h === h && this.q === q) return; this.w = w; this.h = h; this.q = q; const tall = (this.tall = w < 700), m = this.make;
-    const sh = Math.min(h * (tall ? 0.5 : 0.6), (w - (tall ? 40 : 200)) * 0.75), sw = sh / 0.75; this.s = { x: (w - sw) / 2, y: h * (tall ? 0.06 : 0.075), w: sw, h: sh };
+    const sh = Math.min(h * (tall ? 0.56 : 0.6), (w - (tall ? 40 : 200)) * 0.75), sw = sh / 0.75; this.s = { x: (w - sw) / 2, y: h * (tall ? 0.06 : 0.075), w: sw, h: sh };
     this.pz = tall ? 0.86 : 1.15; const span = Math.min(w * (tall ? 0.8 : 0.62), 760); this.px = [0.36, 0.64, 0.08, 0.92].map((u) => (w - span) / 2 + u * span); this.py = h - 62 * this.pz;
     this.back = m(Math.round(w * q), Math.round(h * q)); const g = this.back.getContext('2d'); this.night(g);
   }

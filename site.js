@@ -150,7 +150,7 @@ function stage(id, thing, placed, show, length) {
   };
   const watch = new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v === on) return; on = v; if (still) { if (v) fit(); on = false; return; } if (v) { if (!touched) { clock = 0; show(0); } before = performance.now(); requestAnimationFrame(run); } }, { threshold: 0.3 });
   let hold; const sized = new ResizeObserver(() => { clearTimeout(hold); hold = setTimeout(fit, 120); });
-  fit(); watch.observe(c); sized.observe(c); if (document.fonts) document.fonts.ready.then(() => { thing.q = 0; fit(); });   // the backdrop holds lettering too
+  fit(); watch.observe(c); sized.observe(c); if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 15px Barlow'), document.fonts.load('700 22px Barlow')]).then(() => { thing.q = 0; fit(); }, () => {});   // the backdrop holds lettering too
   if (still) show(length);
   return { touch() { touched = true; if (still) once(); }, redraw() { if (still) once(); } };
 }
